@@ -1,0 +1,50 @@
+# Portfolio — Résumé du projet
+
+**Produit :** portfolio professionnel personnel de Djibril Kounta, avec administration privée et blog technique.  
+**Objectif :** aider un recruteur, un client ou un collaborateur à comprendre le profil, vérifier les réalisations et entrer en contact.  
+**Statut :** périmètre cible validé par le développeur, 17 décembre 2026.  
+**Document détaillé :** [PRD.md](PRD.md).
+
+## 1. Concept
+
+Une vitrine professionnelle pour présenter le profil de développeur logiciel full-stack, les compétences réellement acquises, les formations, les expériences, les projets et les publications techniques. Le propriétaire dispose d’un espace privé pour maintenir ses informations à jour sans modifier le code ni redéployer le site à chaque changement éditorial.
+
+L’ancien portfolio a été exploré dans le navigateur : quatre pages (Accueil, Projets, CV, Contact), seize projets fictifs, aperçus de CV français et anglais et liens professionnels. Les projets fictifs étaient des données d’expérimentation, pas des réalisations à afficher comme acquises. Le nouveau produit repart des besoins et non de l’ancienne implémentation.
+
+## 2. Site public
+
+| Page | Objectif |
+|---|---|
+| Accueil | Présentation, photo facultative, disponibilité réelle, compétences, formations, expériences et projets mis en avant |
+| Projets | Catalogue filtrable par catégorie, technologie et statut ; fiches détaillées pour chaque projet publié |
+| CV | Versions française et anglaise, aperçus, consultation et téléchargement des PDF |
+| Blog | Articles techniques librement consultables, catégories, recherche simple et fiches d’article |
+| Contact | Coordonnées professionnelles et liens publics vérifiés, sans formulaire obligatoire |
+
+Le site présente les travaux réellement réalisés ou leur état véritable (planifié, en développement, terminé, maintenu, archivé). La fiche projet décrit le problème, les utilisateurs, la contribution personnelle, le rôle de l’assistance IA si pertinent, les décisions, les fonctionnalités, les technologies effectivement utilisées, les preuves disponibles et les liens vérifiés. Le propriétaire choisit les projets à la une. Les projets fictifs et les liens provisoires ne sont pas publiés comme des preuves. Les visuels clients ne sont diffusés qu’après autorisation.
+
+## 3. Administration privée
+
+Un compte propriétaire unique, sans inscription publique ni gestion multi-utilisateur. Le tableau de bord permet de gérer :
+
+- Profil, compétences et parcours ; coordonnées et réseaux professionnels.
+- Projets : créer, modifier, réordonner, mettre à la une, prévisualiser, publier, retirer et archiver. Champs éditoriaux FR/EN, images, vidéo facultative, liens vers dépôt et démonstration lorsqu’ils existent.
+- CV : téléverser des PDF français et anglais, prévisualiser, publier/remplacer, télécharger et conserver l’historique privé des anciennes versions.
+- Blog : rédiger et prévisualiser des articles Markdown bilingues, choisir une catégorie, image de couverture facultative, mettre à jour, publier et retirer. Date et temps de lecture estimé.
+- Paramètres éditoriaux, visibilité des contenus et gestion sécurisée du compte.
+
+Aucun éditeur complet de CV, commentaire public, compte lecteur, messagerie, IA embarquée, abonnement ou automatisation éditoriale. Le blog sert à partager les apprentissages et des retours d’expérience authentiques.
+
+## 4. Préférences communes
+
+Le portfolio public et l’administration sont disponibles en français et en anglais avec bascule FR/EN. Les textes d’interface sont localisés ; le propriétaire renseigne les versions des contenus éditoriaux sans traduction automatique. Une traduction manquante ne produit pas de faux contenu.
+
+Trois modes d’apparence : Light, Dark et System. Par défaut, suivre la préférence du système, et la langue de l’appareil si prise en charge (anglais sinon). L’utilisateur choisit ses préférences à tout moment, sans redémarrer et sans compte. Elles sont conservées localement. Design responsive, contrastes lisibles, navigation clavier et absence de flash de thème au chargement.
+
+## 5. Qualité et réalisation
+
+Une navigation simple, une présentation élégante, des liens réellement utiles, des pages publiques partageables et une visibilité correcte pour les moteurs de recherche. Les brouillons, fichiers privés et anciennes versions des CV ne doivent jamais être accessibles publiquement, même via une adresse directe. Les modifications et téléversements sont réservés au propriétaire et validés ; le contenu Markdown ne doit pas exécuter de script malveillant.
+
+Ordre : site public et données fictives, projets et fiches, CV et contact, bilinguisme et thèmes, connexion propriétaire, administration des contenus, blog, recette puis mise en ligne et maintenance. Le propriétaire apprend et contrôle le code généré avec l’IA. Complexité cible moyenne, sans systèmes inutiles. Les choix de stack et d’implémentation seront définis dans un fichier technique distinct.
+
+**Critères de réussite :** un recruteur trouve rapidement le profil, une réalisation vérifiable, le CV approprié et un contact ; le propriétaire peut mettre à jour chaque type de contenu sans redéploiement ; le site reste lisible, accessible, bilingue et sécurisé. Le [PRD](PRD.md) détaille les exigences de fonctionnement.
