@@ -17,7 +17,7 @@ L’ancien portfolio a été exploré dans le navigateur : quatre pages (Accueil
 |---|---|
 | Accueil | Présentation, photo facultative, disponibilité réelle, compétences, formations, expériences et projets mis en avant |
 | Projets | Catalogue filtrable par catégorie, technologie et statut ; fiches détaillées pour chaque projet publié |
-| CV | Versions française et anglaise, aperçus, consultation et téléchargement des PDF |
+| CV | À l’ouverture et à chaque changement de langue du site, sélectionner le CV correspondant. L’autre langue reste accessible sans modifier l’interface. Aperçu, consultation et téléchargement portent sur le même PDF. |
 | Blog | Articles techniques librement consultables, catégories, recherche simple et fiches d’article |
 | Contact | Coordonnées professionnelles et liens publics vérifiés, sans formulaire obligatoire |
 
@@ -29,7 +29,7 @@ Un compte propriétaire unique, sans inscription publique ni gestion multi-utili
 
 - Profil, compétences et parcours ; coordonnées et réseaux professionnels.
 - Projets : créer, modifier, réordonner, mettre à la une, prévisualiser, publier, retirer et archiver. Champs éditoriaux FR/EN, images, vidéo facultative, liens vers dépôt et démonstration lorsqu’ils existent.
-- CV : téléverser des PDF français et anglais, prévisualiser, publier/remplacer, télécharger et conserver l’historique privé des anciennes versions.
+- CV — un PDF français et un PDF anglais au maximum, sans historique. Le propriétaire peut téléverser, prévisualiser, publier, télécharger, remplacer ou supprimer chacun indépendamment. Un échec conserve le CV courant. Un remplacement réussi supprime l’ancien fichier et son aperçu.
 - Blog : rédiger et prévisualiser des articles Markdown bilingues, choisir une catégorie, image de couverture facultative, mettre à jour, publier et retirer. Date et temps de lecture estimé.
 - Paramètres éditoriaux, visibilité des contenus et gestion sécurisée du compte.
 
@@ -39,11 +39,13 @@ Aucun éditeur complet de CV, commentaire public, compte lecteur, messagerie, IA
 
 Le portfolio public et l’administration sont disponibles en français et en anglais avec bascule FR/EN. Les textes d’interface sont localisés ; le propriétaire renseigne les versions des contenus éditoriaux sans traduction automatique. Une traduction manquante ne produit pas de faux contenu.
 
+Si le CV demandé manque, proposer explicitement l’autre langue disponible. Si aucun CV n’est publié, afficher un message sans lien de téléchargement.
+
 Trois modes d’apparence : Light, Dark et System. Par défaut, suivre la préférence du système, et la langue de l’appareil si prise en charge (anglais sinon). L’utilisateur choisit ses préférences à tout moment, sans redémarrer et sans compte. Elles sont conservées localement. Design responsive, contrastes lisibles, navigation clavier et absence de flash de thème au chargement.
 
 ## 5. Qualité et réalisation
 
-Une navigation simple, une présentation élégante, des liens réellement utiles, des pages publiques partageables et une visibilité correcte pour les moteurs de recherche. Les brouillons, fichiers privés et anciennes versions des CV ne doivent jamais être accessibles publiquement, même via une adresse directe. Les modifications et téléversements sont réservés au propriétaire et validés ; le contenu Markdown ne doit pas exécuter de script malveillant.
+Une navigation simple, une présentation élégante, des liens réellement utiles, des pages publiques partageables et une visibilité correcte pour les moteurs de recherche. Les brouillons et fichiers privés ne doivent jamais être accessibles publiquement. Les anciennes adresses des CV remplacés ou supprimés ne donnent plus accès aux anciens PDF, même au propriétaire. Les modifications et téléversements sont réservés au propriétaire et validés ; le contenu Markdown ne doit pas exécuter de script malveillant.
 
 Ordre : site public et données fictives, projets et fiches, CV et contact, bilinguisme et thèmes, connexion propriétaire, administration des contenus, blog, recette puis mise en ligne et maintenance. Le propriétaire apprend et contrôle le code généré avec l’IA. Complexité cible moyenne, sans systèmes inutiles. Les choix de stack et d’implémentation seront définis dans un fichier technique distinct.
 

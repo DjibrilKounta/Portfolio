@@ -36,7 +36,7 @@ Hors périmètre : compte lecteur, commentaire, newsletter, messagerie, formulai
 | Filtrer et rechercher le contenu public | Oui | Oui |
 | Télécharger le CV courant | Oui | Oui |
 | Choisir langue et thème | Oui | Oui |
-| Lire un brouillon, une ancienne version privée ou prévisualisation | Non | Oui |
+| Lire un brouillon ou une prévisualisation privée | Non | Oui |
 | Créer, modifier, publier, retirer ou archiver | Non | Oui |
 | Téléverser ou remplacer des fichiers | Non | Oui |
 | Gérer son compte et paramètres éditoriaux | Non | Oui |
@@ -84,11 +84,12 @@ Les statuts de réalisation et de publication sont distincts : un projet en dév
 
 ## 6. Gestion des CV (CV)
 
-- **CV-01 :** la page publique présente une carte par langue disponible, avec aperçu, intitulé explicite, bouton consulter (PDF) et bouton télécharger. Les deux versions sont distinctes ; le visiteur choisit sa langue ou son document.
-- **CV-02 :** l’administration accepte un nouveau PDF pour FR ou EN, vérifie le fichier et permet une prévisualisation avant mise en ligne. Le propriétaire peut associer un aperçu ou le générer lors du traitement du fichier si faisable.
-- **CV-03 :** une seule version courante publiée par langue, avec date de mise à jour. Le remplacement devient visible sans redéploiement ; anciennes versions conservées en privé, ou retirées conformément aux règles de conservation.
-- **CV-04 :** une version retirée ou privée ne peut être ouverte ni téléchargée via son ancienne adresse. La page gère proprement une langue sans CV.
+- **CV-01** — À l’ouverture et à chaque changement de langue de l’interface, sélectionner automatiquement le CV correspondant. Le visiteur peut choisir l’autre langue de CV sans changer celle du site. L’aperçu, la consultation et le téléchargement ciblent le même PDF et indiquent sa langue réelle.
+- **CV-02** — Deux emplacements indépendants, FR et EN, avec au maximum un PDF courant par langue et sa date de mise à jour. Le propriétaire peut téléverser, prévisualiser avant publication, remplacer ou supprimer chaque CV séparément. Aucune traduction automatique.
+- **CV-03** — Valider le nouveau PDF avant de remplacer le document courant. En cas d’échec du téléversement ou de la validation, conserver le CV actuel disponible. Après réussite, publier le nouveau fichier sans redéploiement et supprimer l’ancien PDF et son éventuel aperçu. Aucun historique des CV, même privé.
+- **CV-04** — Une suppression libère uniquement l’emplacement choisi. Après suppression ou remplacement, les anciennes adresses du PDF et de son aperçu ne doivent plus livrer les anciens fichiers, même au propriétaire.
 - **CV-05 :** protéger les PDF et aperçus privés, valider type/taille/contenu, vérifier l’absence d’informations que le propriétaire ne souhaite pas partager. Ne pas publier de CV fictif.
+- **CV-06** — Si le CV demandé manque, signaler son indisponibilité et proposer explicitement l’autre langue si elle est disponible. Si les deux emplacements sont vides, afficher un message sans bouton de consultation ni de téléchargement.
 
 ## 7. Blog technique (BLG)
 
@@ -118,7 +119,7 @@ Tableau de bord : projets et articles publiés/brouillons, versions de CV couran
 - **ADM-02 :** validation des champs, messages explicites, conservation des modifications selon règle de brouillon, état de publication distinct des modifications non publiées. Rendre clairement visible quelle version est en ligne.
 - **ADM-03 :** modifications de contenu, ordre, publication/retrait et remplacement de CV effectifs sans redéploiement. Un contenu mal renseigné n’est pas publié silencieusement.
 - **ADM-04 :** hébergement des médias, vérification des fichiers, séparation public/privé, limite de taille, contrôle des références et suppression contrôlée.
-- **ADM-05 :** historique éditorial minimal des changements importants et sauvegarde. Prévoir une procédure de récupération d’accès et restauration des contenus.
+- **ADM-05** — Conserver un historique éditorial minimal hors CV. Prévoir les sauvegardes techniques, la récupération d’accès et la restauration du site sans fonction de récupération d’anciens CV dans l’administration.
 
 ## 10. Langue, thème et accessibilité
 
@@ -144,9 +145,9 @@ Préférer une identité originale, professionnelle et compacte : espacement, ty
 | Profil / compétence / formation / expérience / contact | Informations de présentation autorisées |
 | Projet / traduction / catégorie / technologie | Catalogue et détails des réalisations |
 | Média / référence de média | Images, aperçus et fichiers, visibilité et utilisation |
-| CV / version / langue | Document courant et versions privées |
+| CV / langue | Un seul PDF courant par langue, sans historique |
 | Article / traduction / catégorie | Publication du blog |
-| Historique éditorial | Changements significatifs et décisions de publication |
+| Historique éditorial | Changements significatifs et décisions de publication hors CV |
 | Préférences locales | Langue, thème, sans compte public |
 
 Ce modèle est conceptuel. Les relations, persistances et techniques de mise en œuvre seront choisies dans la documentation technique.
@@ -174,8 +175,10 @@ La recette est la vérification du produit avant de le considérer prêt : chaqu
 | P04 | Ouvrir un projet et partager son adresse | Fiche précise accessible, brouillon privé |
 | P05 | Propriétaire crée puis met un projet à la une | Publication visible sans redéploiement ; ordre correct |
 | P06 | Retirer un projet publié, consulter son adresse | Disparition publique et accès direct refusé |
-| P07 | Consulter et télécharger les CV FR/EN | Bon document choisi, aperçu et PDF lisibles |
-| P08 | Remplacer le CV FR puis retirer l'ancienne version | PDF courant actualisé ; ancienne version inaccessible au public |
+| P07 | Ouvrir en FR, choisir le PDF EN, puis changer la langue du site dans les deux sens | Le choix manuel conserve l’interface FR. Chaque bascule du site resélectionne le CV correspondant. Aperçu, consultation et téléchargement concordent |
+| P08 | Remplacer le CV FR, puis le supprimer | EN reste intact. Les anciens fichiers et aperçus sont supprimés, leurs URL ne les servent plus et le propriétaire ne dispose d’aucun historique |
+| P08a | Interrompre un téléversement puis soumettre un PDF invalide | Dans les deux cas, les deux CV existants restent inchangés et consultables |
+| P08b | Ouvrir en FR avec uniquement EN disponible, puis supprimer EN | Le site propose explicitement EN, puis indique qu’aucun CV n’est disponible sans lien inactif |
 | P09 | Créer article Markdown en brouillon, prévisualiser, publier | Liste et page publique seulement après publication |
 | P10 | Retirer l'article, essayer ancienne adresse | Article invisible et accès direct refusé |
 | P11 | Contenu Markdown ou fichier malveillant de test | Script non exécuté, fichier invalide refusé sans altérer les données existantes |
