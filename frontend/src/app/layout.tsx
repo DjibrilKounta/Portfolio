@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
+import { NextIntlClientProvider } from "next-intl";
+import { getLocale, getTranslations } from "next-intl/server";
 import "./globals.css";
 
-export const metadata: Metadata = {
-  title: "Portfolio | Djibril Kounta",
-  description: "Projets de développement logiciel de Djibril Kounta.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations();
+  return { title: "Portfolio | Djibril Kounta", description: t("description") };
+}
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="fr" suppressHydrationWarning>
+    <html lang={await getLocale()} suppressHydrationWarning>
       <head>
         {/* Appliquer le choix local avant le premier affichage. */}
         <script dangerouslySetInnerHTML={{ __html: `
@@ -20,7 +22,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           } catch { /* Stockage indisponible : suivre le système. */ }
         ` }} />
       </head>
-      <body>{children}</body>
+      <body>
+        <NextIntlClientProvider>{children}</NextIntlClientProvider>
+      </body>
     </html>
   );
 }

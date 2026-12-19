@@ -1,0 +1,17 @@
+{
+  "nav": "Principale",
+  "language": "Langue",
+  "projects": "Projets",
+  "hello": "Bonjour",
+  "intro": "Je suis <em>développeur logiciel full-stack</em> basé à Montréal, au Québec.",
+  "bio": "Je crée des applications web et de bureau avec .NET et React. Je développe aussi des jeux 2D et 3D avec raylib et Unity.",
+  "view": "Mes projets",
+  "empty": "Aucune fiche publiée pour le moment.",
+  "top": "Retour en haut",
+  "role": "Développeur logiciel full-stack",
+  "description": "Projets de développement logiciel de Djibril Kounta.",
+  "theme": "Thème",
+  "system": "Système",
+  "light": "Clair",
+  "dark": "Sombre"
+}
