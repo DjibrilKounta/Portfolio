@@ -2,6 +2,12 @@
 
 [Résumé](RESUME.md) · [Exigences](PRD.md)
 
+## Environnement de développement
+
+Cible après migration validée : `~/Projects/Portfolio` dans Ubuntu WSL 2. Ouvrir le dossier avec VS Code WSL et exécuter Next.js et npm dans Bash. Prévoir le SDK .NET et PostgreSQL côté Linux au bloc API.
+
+[Guide commun](../ENVIRONMENT.md) · Depuis Ubuntu après migration, consulter `/mnt/c/Codex/Projects/ENVIRONMENT.md`.
+
 ## Socle web
 
 - React et TypeScript avec Tailwind CSS. Ajouter seulement les composants shadcn/ui utiles. Prévoir FR/EN et les thèmes clair, sombre et système, mémorisés localement.

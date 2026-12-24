@@ -1,4 +1,15 @@
 {
+  "featured": {
+    "title": "Featured projects",
+    "fictional": "Fictional project",
+    "contribution": "Contribution",
+    "proof": "View evidence",
+    "planned": "Planned",
+    "inProgress": "In development",
+    "completed": "Completed",
+    "maintained": "Maintained",
+    "archived": "Archived"
+  },
   "nav": "Main",
   "language": "Language",
   "projects": "Projects",

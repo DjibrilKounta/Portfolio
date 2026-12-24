@@ -1,3 +1,5 @@
+import FeaturedProjects from "@/components/FeaturedProjects";
+import { projects } from "@/data/Projects";
 import { useTranslations } from "next-intl";
 import ButtonLink from "@/components/ButtonLink";
 import WaveDivider from "@/components/WaveDivider";
@@ -46,10 +48,10 @@ export default function Home() {
       >
         <div className="wrap py-16 text-center">
           <h2 id="titre-projets">
-            {t("projects")}
+            {t("featured.title")}
           </h2>
 
-          <p>{t("empty")}</p>
+          <FeaturedProjects projects={projects} />
         </div>
 
         <WaveDivider
