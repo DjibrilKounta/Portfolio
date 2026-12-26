@@ -8,6 +8,12 @@ Cible après migration validée : `~/Projects/Portfolio` dans Ubuntu WSL 2. Ouvr
 
 [Guide commun](../ENVIRONMENT.md) · Depuis Ubuntu après migration, consulter `/mnt/c/Codex/Projects/ENVIRONMENT.md`.
 
+## Docker et CI/CD prévus
+
+GitHub Actions vérifie chaque pull request et chaque push sur `main` sous Linux. Exécuter `npm ci`, lint, contrôle TypeScript et build. Ajouter xUnit avec PostgreSQL isolé dès le bloc API puis Playwright sur les parcours critiques. Dependabot propose les mises à jour npm, NuGet, Docker et Actions. Les tests utilisent des données fictives sans secrets de production.
+
+Docker Compose réunit interface, API et PostgreSQL sur réseau privé. Séparer les volumes persistants des images. Après validation de `main`, publier les images applicatives dans GitHub Container Registry (GHCR) avec le SHA du commit. Après approbation, sauvegarder les données, appliquer les migrations et déployer par digest sur VPS Linux derrière Caddy en HTTPS. Vérifier la santé et le parcours critique. En cas d’échec, rétablir les images précédentes si le schéma reste compatible, sinon appliquer le plan de restauration testé.
+
 ## Socle web
 
 - React et TypeScript avec Tailwind CSS. Ajouter seulement les composants shadcn/ui utiles. Prévoir FR/EN et les thèmes clair, sombre et système, mémorisés localement.

@@ -50,6 +50,8 @@ P01 à P03 préparent le projet sans changer les règles métier. Les données f
 
 ### P07 — Créer la page d’accueil
 
+- **Vérification DevOps** — Activer la CI du frontend. Vérifier qu’une erreur TypeScript fait échouer le contrôle puis que la correction passe.
+
 - **Décision métier** — Distinguer statut, contribution et preuve. Réserver les exemples fictifs au développement.
 - **Technique à expliquer** — Hiérarchie HTML et données typées.
 - **Critères d’acceptation** — Le projet est étiqueté fictif, sans visuel client ni réalisation inventée.
@@ -75,6 +77,8 @@ P01 à P03 préparent le projet sans changer les règles métier. Les données f
 ## API et administration privée
 
 ### P11 — Lire les projets publiés depuis ASP.NET Core
+
+- **Vérification DevOps** — Démarrer la pile Compose sur base vide, appliquer les migrations et tester que les brouillons restent privés.
 
 - **Décision métier** — Le visiteur ne reçoit que les projets publiés.
 - **Technique à expliquer** — Requête HTTP, DTO, migration EF Core et requête PostgreSQL.
@@ -119,6 +123,8 @@ P01 à P03 préparent le projet sans changer les règles métier. Les données f
 - **Critères d’acceptation** — Retirer les données fictives, vérifier les droits des médias et ouvrir chaque lien public dans les deux langues.
 
 ### P18 — Déployer et répéter la restauration
+
+- **Vérification DevOps** — Déployer les images GHCR, tester le site FR/EN et restaurer PostgreSQL et les fichiers des CV sur une cible isolée.
 
 - **Décision métier** — La restauration doit couvrir les médias et les données.
 - **Technique à expliquer** — HTTPS, configuration, sauvegarde coordonnée de la base et des fichiers.
