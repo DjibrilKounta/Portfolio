@@ -34,7 +34,6 @@ body {
     "bio          bio"
     "availability availability"
     "button       button";
- 
   align-items: center;
   column-gap: clamp(1.25rem, 5vw, 4rem);
   row-gap: 1.5rem;
