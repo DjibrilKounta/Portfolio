@@ -1,15 +1,17 @@
 # Portfolio — Product Requirements Document (PRD)
 
 **Produit :** portfolio professionnel personnel de Djibril Kounta, avec administration privée et blog technique.  
-**Version :** 1.0 — 17 décembre 2026.  
-**Statut :** périmètre fonctionnel validé par le développeur ; maquettes et recette à réaliser.  
+**Version :** 1.1 — révision de cohérence du 28 décembre 2026.
+
+**Statut :** périmètre validé, réalisation et recette progressives.
+
 **Document associé :** [RESUME.md](RESUME.md).
 
-Ce PRD définit les fonctionnalités et résultats attendus, pas la stack. Les technologies choisies pour développer ce produit seront consignées séparément. L’ancien portfolio a été exploré comme référence fonctionnelle : les données fictives de test ne sont pas des expériences professionnelles acquises.
+Ce PRD définit les fonctionnalités et résultats attendus, pas la stack. Les choix techniques figurent dans [STACK.md](STACK.md) et le découpage dans [ROADMAP.md](ROADMAP.md). L’ancien portfolio a été exploré comme référence fonctionnelle : les données fictives de test ne sont pas des expériences professionnelles acquises.
 
 ## 1. Vision et objectifs
 
-Le portfolio présente le profil d’un développeur logiciel basé à Montréal, ses compétences, ses formations, son parcours et ses réalisations. Il aide les recruteurs, les clients et les collaborateurs à trouver rapidement une preuve de travail et un moyen de contact. Il sert aussi de démonstration de qualité logicielle : sécurité, lisibilité, maintenabilité, honnêteté concernant les réalisations et usage raisonné de l’assistance IA.
+Le portfolio présente le profil de Djibril Kounta, développeur logiciel Full Stack spécialisé dans l’écosystème .NET, ses compétences, ses formations, son parcours et ses réalisations. Il aide les recruteurs, les clients et les collaborateurs à trouver rapidement une preuve de travail et un moyen de contact. Il sert aussi de démonstration de qualité logicielle : sécurité, lisibilité, maintenabilité, honnêteté concernant les réalisations et usage raisonné de l’assistance IA.
 
 Le propriétaire doit pouvoir gérer ses contenus sans modifier le code et sans redéployer le site à chaque modification éditoriale. Un blog technique lui permet de documenter ses apprentissages, décisions et retours d’expérience.
 
@@ -46,9 +48,9 @@ Pas d'inscription publique. Le compte propriétaire est initialisé de façon s�
 ## 4. Accueil et informations publiques (ACC)
 
 - **ACC-01 :** présenter nom public, intitulé professionnel, présentation courte, photo facultative, intérêts et disponibilité actuelle. Appels à l’action vers projets sélectionnés, CV et contact.
-- **ACC-02 :** présentation du parcours, expériences, formations et compétences regroupées par domaine. Distinguer les technologies utilisées en pratique de celles en apprentissage ou envisagées ; ne pas inventer d’expérience ou de compétence.
+- **ACC-02** — Présenter les expériences, les formations et les compétences professionnelles maîtrisées, regroupées par domaine et illustrées par des réalisations concrètes. Les objectifs d’apprentissage et technologies envisagées restent dans l’organisation interne. Décrire fidèlement les contributions et le statut des formations.
 - **ACC-03 :** montrer quelques projets à la une choisis par le propriétaire, avec statut réel et lien vers leur fiche. Si aucun projet n’est publiable, ne pas afficher de faux exemple.
-- **ACC-04 :** nav et pied de page cohérents, accès aux cinq pages, lien de profil/réseau uniquement si renseigné et confirmé. Les liens provisoires et destinations vides sont masqués.
+- **ACC-04 :** nav et pied de page cohérents, accès aux destinations publiées depuis l’accueil (Projets, CV, Blog, Contact et fiches via le catalogue), lien de profil/réseau uniquement si renseigné et confirmé. Les liens provisoires et destinations vides sont masqués.
 - **ACC-05 :** contenu éditorial mis à jour depuis l’administration, disponible en FR/EN. Compatibilité téléphone et ordinateur ; titres, liens et images accessibles.
 
 ## 5. Catalogue et fiches de projets (PRJ)
@@ -165,47 +167,49 @@ But : seuls les contenus volontairement publiés sont visibles ; seul le propri�
 
 ## 13. Critères de recette
 
+Les identifiants REC désignent des scénarios observables. Les blocs P01 à P18 de la roadmap organisent le développement. Un scénario peut dépendre de plusieurs blocs. REC-08a et REC-08b précisent les cas particuliers de REC-08.
+
 La recette est la vérification du produit avant de le considérer prêt : chaque scénario décrit une action observable et le comportement attendu. Il ne s’agit pas de choisir une technologie.
 
 | ID | Scénario | Résultat attendu |
 |---|---|---|
-| P01 | Visiteur arrive sur l’accueil | Nom, spécialité, projets et contact accessibles rapidement |
-| P02 | Catalogue avec filtres combinés et réinitialisation | Résultats corrects, état vide prévu, retour à la liste |
-| P03 | Projet sans lien ou image | Aucun bouton vide ni image cassée ; statut réel visible |
-| P04 | Ouvrir un projet et partager son adresse | Fiche précise accessible, brouillon privé |
-| P05 | Propriétaire crée puis met un projet à la une | Publication visible sans redéploiement ; ordre correct |
-| P06 | Retirer un projet publié, consulter son adresse | Disparition publique et accès direct refusé |
-| P07 | Ouvrir en FR, choisir le PDF EN, puis changer la langue du site dans les deux sens | Le choix manuel conserve l’interface FR. Chaque bascule du site resélectionne le CV correspondant. Aperçu, consultation et téléchargement concordent |
-| P08 | Remplacer le CV FR, puis le supprimer | EN reste intact. Les anciens fichiers et aperçus sont supprimés, leurs URL ne les servent plus et le propriétaire ne dispose d’aucun historique |
-| P08a | Interrompre un téléversement puis soumettre un PDF invalide | Dans les deux cas, les deux CV existants restent inchangés et consultables |
-| P08b | Ouvrir en FR avec uniquement EN disponible, puis supprimer EN | Le site propose explicitement EN, puis indique qu’aucun CV n’est disponible sans lien inactif |
-| P09 | Créer article Markdown en brouillon, prévisualiser, publier | Liste et page publique seulement après publication |
-| P10 | Retirer l'article, essayer ancienne adresse | Article invisible et accès direct refusé |
-| P11 | Contenu Markdown ou fichier malveillant de test | Script non exécuté, fichier invalide refusé sans altérer les données existantes |
-| P12 | Visiteur tente d’ouvrir admin, modifier ou téléverser | Opérations refusées ; aucune modification |
-| P13 | Propriétaire se connecte et se déconnecte | Accès autorisé en session puis refusé après déconnexion |
-| P14 | Modifier profil/coordonnées | Contenu visible mis à jour, liens provisoires absents |
-| P15 | Basculer FR→EN→FR sur public et admin | Navigation, textes, erreurs et contenus disponibles dans la langue choisie |
-| P16 | Traduction manquante | Indisponibilité explicite, pas de traduction inventée |
-| P17 | Choisir Light/Dark/System puis rouvrir le site | Préférence conservée ; thème System suit l’appareil |
-| P18 | Vérifier mobile, ordinateur, clavier, contraste | Pas de débordement bloquant ni contrôle inutilisable, thèmes lisibles |
-| P19 | Supprimer un média encore utilisé | Refus ou résolution explicite des dépendances |
-| P20 | Restaurer une sauvegarde de test | Contenus, fichiers, versions et état de publication cohérents |
+| REC-01 | Visiteur arrive sur l’accueil | Nom, spécialité, projets et contact accessibles rapidement |
+| REC-02 | Catalogue avec filtres combinés et réinitialisation | Résultats corrects, état vide prévu, retour à la liste |
+| REC-03 | Projet sans lien ou image | Aucun bouton vide ni image cassée ; statut réel visible |
+| REC-04 | Ouvrir un projet et partager son adresse | Fiche précise accessible, brouillon privé |
+| REC-05 | Propriétaire crée puis met un projet à la une | Publication visible sans redéploiement ; ordre correct |
+| REC-06 | Retirer un projet publié, consulter son adresse | Disparition publique et accès direct refusé |
+| REC-07 | Ouvrir en FR, choisir le PDF EN, puis changer la langue du site dans les deux sens | Le choix manuel conserve l’interface FR. Chaque bascule du site resélectionne le CV correspondant. Aperçu, consultation et téléchargement concordent |
+| REC-08 | Remplacer le CV FR, puis le supprimer | EN reste intact. Les anciens fichiers et aperçus sont supprimés, leurs URL ne les servent plus et le propriétaire ne dispose d’aucun historique |
+| REC-08a | Interrompre un téléversement puis soumettre un PDF invalide | Dans les deux cas, les deux CV existants restent inchangés et consultables |
+| REC-08b | Ouvrir en FR avec uniquement EN disponible, puis supprimer EN | Le site propose explicitement EN, puis indique qu’aucun CV n’est disponible sans lien inactif |
+| REC-09 | Créer article Markdown en brouillon, prévisualiser, publier | Liste et page publique seulement après publication |
+| REC-10 | Retirer l'article, essayer ancienne adresse | Article invisible et accès direct refusé |
+| REC-11 | Contenu Markdown ou fichier malveillant de test | Script non exécuté, fichier invalide refusé sans altérer les données existantes |
+| REC-12 | Visiteur tente d’ouvrir admin, modifier ou téléverser | Opérations refusées ; aucune modification |
+| REC-13 | Propriétaire se connecte et se déconnecte | Accès autorisé en session puis refusé après déconnexion |
+| REC-14 | Modifier profil/coordonnées | Contenu visible mis à jour, liens provisoires absents |
+| REC-15 | Basculer FR→EN→FR sur public et admin | Navigation, textes, erreurs et contenus disponibles dans la langue choisie |
+| REC-16 | Traduction manquante | Indisponibilité explicite, pas de traduction inventée |
+| REC-17 | Choisir Light/Dark/System puis rouvrir le site | Préférence conservée ; thème System suit l’appareil |
+| REC-18 | Vérifier mobile, ordinateur, clavier, contraste | Pas de débordement bloquant ni contrôle inutilisable, thèmes lisibles |
+| REC-19 | Supprimer un média encore utilisé | Refus ou résolution explicite des dépendances |
+| REC-20 | Restaurer une sauvegarde de test | Contenus, fichiers, versions et état de publication cohérents |
 
-Les critères restent à exécuter sur le nouveau produit. Une fuite privée, une modification non autorisée ou une mise en avant de contenu fictif présenté comme réel bloque la mise en ligne.
+Pour chaque scénario, consigner dans GitHub Projects le résultat observé et les vérifications restantes. Rejouer les scénarios concernés après une modification. Une fuite privée, une modification non autorisée ou une mise en avant de contenu fictif présenté comme réel bloque la mise en ligne.
 
 ## 14. Livraison et maintenance
 
-1. Cadrer contenu, statut et droits de publication ; réaliser des maquettes.
-2. Construire site public, pages et fiches projet avec données inventées.
-3. Activer FR/EN, Light/Dark/System, mobile et navigation accessible.
+1. Cadrer le contenu, les statuts et les droits de publication. Valider la présentation sur le produit.
+2. Préparer les langues, les thèmes, la navigation accessible et l’accueil responsive. Réserver les exemples fictifs au développement.
+3. Construire le catalogue, les fiches, la consultation des CV et le contact. Relier les projets publiés à l’API.
 4. Ajouter l’accès propriétaire, contrôle des ressources privées et gestion des projets/profil.
-5. Mettre en place CV, fichiers et blog, publication/retrait et prévisualisation.
+5. Administrer les CV, les fichiers et le blog avec prévisualisation, publication et retrait.
 6. Remplacer les exemples avec informations réelles vérifiées et preuves autorisées.
 7. Réaliser la recette, vérification des liens, référencement, sauvegarde/restauration, contrôle de sécurité et publication HTTPS.
 8. Maintenir le site : revue régulière des liens et statuts, mise à jour des CV, articles, dépendances, sauvegardes, incidents et régressions.
 
-Lors du développement assisté par IA, le développeur réalise une petite tâche à la fois, comprend le besoin, lit et explique les modifications, lance les tests et valide avant intégration. Les technologies, versions, hébergeur, stockage et feuille de route détaillée seront décrits ailleurs. La priorité demeure une vitrine crédible, utile et simple à maintenir.
+Lors du développement assisté par IA, le développeur réalise une petite tâche à la fois, comprend le besoin, lit et explique les modifications, lance les tests et valide avant intégration. La stack et la roadmap précisent les moyens de livraison. La priorité demeure une vitrine crédible, utile et simple à maintenir.
 
 ## 15. Points à confirmer
 

@@ -7,7 +7,7 @@
 
 ## 1. Concept
 
-Une vitrine professionnelle pour présenter le profil de développeur logiciel full-stack, les compétences réellement acquises, les formations, les expériences, les projets et les publications techniques. Le propriétaire dispose d’un espace privé pour maintenir ses informations à jour sans modifier le code ni redéployer le site à chaque changement éditorial.
+Une vitrine professionnelle pour présenter le profil de développeur logiciel Full Stack spécialisé dans l’écosystème .NET, les compétences réellement acquises, les formations, les expériences, les projets et les publications techniques. Le propriétaire dispose d’un espace privé pour maintenir ses informations à jour sans modifier le code ni redéployer le site à chaque changement éditorial.
 
 L’ancien portfolio a été exploré dans le navigateur : quatre pages (Accueil, Projets, CV, Contact), seize projets fictifs, aperçus de CV français et anglais et liens professionnels. Les projets fictifs étaient des données d’expérimentation, pas des réalisations à afficher comme acquises. Le nouveau produit repart des besoins et non de l’ancienne implémentation.
 
@@ -47,6 +47,8 @@ Trois modes d’apparence : Light, Dark et System. Par défaut, suivre la préf�
 
 Une navigation simple, une présentation élégante, des liens réellement utiles, des pages publiques partageables et une visibilité correcte pour les moteurs de recherche. Les brouillons et fichiers privés ne doivent jamais être accessibles publiquement. Les anciennes adresses des CV remplacés ou supprimés ne donnent plus accès aux anciens PDF, même au propriétaire. Les modifications et téléversements sont réservés au propriétaire et validés ; le contenu Markdown ne doit pas exécuter de script malveillant.
 
-Ordre : site public et données fictives, projets et fiches, CV et contact, bilinguisme et thèmes, connexion propriétaire, administration des contenus, blog, recette puis mise en ligne et maintenance. Le propriétaire apprend et contrôle le code généré avec l’IA. Complexité cible moyenne, sans systèmes inutiles. Les choix de stack et d’implémentation seront définis dans un fichier technique distinct.
+Le site public intègre le français et l’anglais, les thèmes et la navigation accessible dès les fondations. L’accueil précède le catalogue, les fiches, la consultation des CV et le contact. Viennent ensuite l’API, l’espace propriétaire, la gestion des contenus et le blog. La mise en ligne suit la validation des contenus, des droits et de la restauration.
+
+La [roadmap](ROADMAP.md) relie chaque bloc aux scénarios REC du PRD. La [stack](STACK.md) prévoit la CI de l’accueil en P07, les parcours Playwright dès P08, Docker Compose et les tests de l’API en P11, puis le déploiement contrôlé en P18. Les objectifs de formation restent internes.
 
 **Critères de réussite :** un recruteur trouve rapidement le profil, une réalisation vérifiable, le CV approprié et un contact ; le propriétaire peut mettre à jour chaque type de contenu sans redéploiement ; le site reste lisible, accessible, bilingue et sécurisé. Le [PRD](PRD.md) détaille les exigences de fonctionnement.

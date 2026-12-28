@@ -4,13 +4,19 @@
 
 ## Environnement de développement
 
-Cible après migration validée : `~/Projects/Portfolio` dans Ubuntu WSL 2. Ouvrir le dossier avec VS Code WSL et exécuter Next.js et npm dans Bash. Prévoir le SDK .NET et PostgreSQL côté Linux au bloc API.
+Copie active dans `~/Projects/Portfolio` dans Ubuntu WSL 2. Ouvrir le dossier avec VS Code WSL et exécuter Next.js et npm dans Bash. Prévoir le SDK .NET et PostgreSQL côté Linux au bloc API.
 
-[Guide commun](../ENVIRONMENT.md) · Depuis Ubuntu après migration, consulter `/mnt/c/Codex/Projects/ENVIRONMENT.md`.
+Depuis Ubuntu, consulter le guide commun dans `/mnt/c/Codex/Projects/ENVIRONMENT.md`.
 
 ## Docker et CI/CD prévus
 
-GitHub Actions vérifie chaque pull request et chaque push sur `main` sous Linux. Exécuter `npm ci`, lint, contrôle TypeScript et build. Ajouter xUnit avec PostgreSQL isolé dès le bloc API puis Playwright sur les parcours critiques. Dependabot propose les mises à jour npm, NuGet, Docker et Actions. Les tests utilisent des données fictives sans secrets de production.
+- **P07** — Sous Linux avec Node.js 24 LTS, lancer les contrôles depuis `frontend/` en utilisant `frontend/package-lock.json`. Configurer Dependabot pour npm dans `/frontend` et GitHub Actions à la racine. Comparer les clés FR/EN, y compris les objets imbriqués.
+- **P08 et P09** — Introduire Playwright pour les filtres, les liens et les fiches. Isoler les exemples de développement des contenus publiés.
+- **P11** — Introduire Docker Compose, les migrations et les tests xUnit sur PostgreSQL isolé. Étendre Dependabot aux manifestes NuGet et Docker présents.
+- **P12 à P16** — Étendre les tests aux autorisations, aux médias, aux deux CV indépendants et au retrait des contenus.
+- **P17 et P18** — Rejouer les parcours bilingues, contrôler les liens, les performances et les droits. Après livraison, surveiller la disponibilité et les erreurs sans journaliser de données privées.
+
+GitHub Actions vérifie chaque pull request et chaque push sur `main` sous Linux. Exécuter `npm ci`, lint, contrôle TypeScript et build. Dependabot propose les mises à jour npm, NuGet, Docker et Actions. Les tests utilisent des données fictives sans secrets de production.
 
 Docker Compose réunit interface, API et PostgreSQL sur réseau privé. Séparer les volumes persistants des images. Après validation de `main`, publier les images applicatives dans GitHub Container Registry (GHCR) avec le SHA du commit. Après approbation, sauvegarder les données, appliquer les migrations et déployer par digest sur VPS Linux derrière Caddy en HTTPS. Vérifier la santé et le parcours critique. En cas d’échec, rétablir les images précédentes si le schéma reste compatible, sinon appliquer le plan de restauration testé.
 
@@ -19,7 +25,7 @@ Docker Compose réunit interface, API et PostgreSQL sur réseau privé. Séparer
 - React et TypeScript avec Tailwind CSS. Ajouter seulement les composants shadcn/ui utiles. Prévoir FR/EN et les thèmes clair, sombre et système, mémorisés localement.
 - Commencer avec les états React et fetch. Une seule API C# sous ASP.NET Core sur .NET LTS, organisée en contrôleurs, services métier, DTO et accès aux données. Utiliser la validation et la journalisation intégrées.
 - PostgreSQL avec Entity Framework Core et Npgsql. Versionner les migrations. Privilégier une même origine pour le site et l'API, des cookies HttpOnly et Secure en production et une protection antifalsification des requêtes de modification.
-- xUnit pour les règles et les tests d'intégration, puis Playwright pour les parcours critiques.
+- xUnit pour les règles et les tests d'intégration, et Playwright pour les parcours critiques du site.
 
 ## Choix propres au portfolio
 
