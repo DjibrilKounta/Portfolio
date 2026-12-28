@@ -1,0 +1,60 @@
+name: Frontend CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  frontend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: frontend
+
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Préparer Node.js 24
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Installer les dépendances verrouillées
+        run: npm ci
+
+      - name: Vérifier le code avec ESLint
+        run: npm run lint
+
+      - name: Vérifier les types
+        run: npx --no-install tsc --noEmit --incremental false
+
+      - name: Comparer les clés de traduction FR et EN
+        run: |
+          node <<'NODE'
+          const assert = require('node:assert/strict');
+          const fr = require('./src/i18n/fr.json');
+          const en = require('./src/i18n/en.json');
+
+          function keys(messages) {
+            return Object.entries(messages).flatMap(([key, value]) =>
+              typeof value === 'string'
+                ? [key]
+                : keys(value).map(child => key + '.' + child)
+            );
+          }
+
+          assert.deepEqual(keys(fr).sort(), keys(en).sort());
+          NODE
+
+      - name: Compiler la version de production
+        run: npm run build
