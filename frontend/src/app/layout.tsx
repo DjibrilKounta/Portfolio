@@ -12,7 +12,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang={await getLocale()} suppressHydrationWarning>
+    <html lang={await getLocale()} className="scroll-pt-16" suppressHydrationWarning>
       <head>
         {/* Appliquer le choix local avant le premier affichage. */}
         <script dangerouslySetInnerHTML={{
@@ -25,7 +25,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           } catch { /* Stockage indisponible : suivre le système. */ }
         ` }} />
       </head>
-      <body className="flex min-h-screen flex-col">
+      <body id="accueil" className="flex min-h-screen flex-col">
         <NextIntlClientProvider>
           <Header />
 

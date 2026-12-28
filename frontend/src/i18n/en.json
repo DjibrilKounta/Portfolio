@@ -1,4 +1,21 @@
 {
+  "journey": {
+    "title": "My journey",
+    "experience": "Work experience",
+    "education": "Education",
+    "present": "Present",
+    "inProgress": "In progress"
+  },
+  "skills": {
+    "title": "Technical skills",
+    "backend": "Backend",
+    "frontend": "Frontend",
+    "desktop": "Desktop applications",
+    "data": "Databases",
+    "devops": "DevOps",
+    "testing": "Testing",
+    "tools": "Development tools"
+  },
   "featured": {
     "title": "Featured projects",
     "fictional": "Fictional project",
@@ -13,9 +30,13 @@
   "nav": "Main",
   "language": "Language",
   "projects": "Projects",
+  "navSkills": "Skills",
+  "navJourney": "Journey",
   "hello": "Hello",
-  "intro": "I’m a <em>full-stack software developer</em> based in Montréal, Quebec.",
-  "bio": "I build web and desktop applications with .NET and React. I also develop 2D and 3D games with raylib and Unity.",
+  "intro": "I’m Djibril Kounta, a <em>Full-Stack Software Developer</em> specializing in the .NET ecosystem.",
+  "portraitAlt": "Portrait of Djibril Kounta",
+  "availability": "Open to professional opportunities and collaborations.",
+  "bio": "I design and build web and desktop applications, REST APIs and software solutions using C#, .NET, React and TypeScript.",
   "view": "My projects",
   "empty": "No projects published yet.",
   "top": "Back to top",

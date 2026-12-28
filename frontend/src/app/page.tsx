@@ -1,5 +1,10 @@
+import Image from "next/image";
 import FeaturedProjects from "@/components/FeaturedProjects";
 import { projects } from "@/data/Projects";
+import Skills from "@/components/Skills";
+import { skillGroups } from "@/data/Skills";
+import Journey from "@/components/Journey";
+import { experiences, education } from "@/data/Journey";
 import { useTranslations } from "next-intl";
 import ButtonLink from "@/components/ButtonLink";
 import WaveDivider from "@/components/WaveDivider";
@@ -10,11 +15,17 @@ export default function Home() {
   return (
     <>
       <section className="wrap intro">
-        <div aria-hidden="true" className="monogram">
-          DK
-        </div>
+        <Image
+          className="portrait"
+          src="/images/profil.jpeg"
+          alt={t("portraitAlt")}
+          width={1254}
+          height={1254}
+          sizes="(max-width: 48rem) 14rem, 34vw"
+          loading="eager"
+        />
 
-        <div>
+        <div className="intro-content">
           <p className="flex items-center gap-8 text-2xl">
             {t("hello")} 👋
             <span className="grow border-t" />
@@ -27,6 +38,7 @@ export default function Home() {
           </h1>
 
           <p>{t("bio")}</p>
+          <p className="mt-4">{t("availability")}</p>
 
           <div className="mt-10 text-center">
             <ButtonLink href="#projets">
@@ -54,12 +66,15 @@ export default function Home() {
           <FeaturedProjects projects={projects} />
         </div>
 
-        <WaveDivider
-          variant="arc"
-          className="text-(--deep)"
-        />
+        <WaveDivider variant="arc" className="text-(--mist)" />
       </section>
 
+      <Skills groups={skillGroups} />
+
+      <WaveDivider variant="wide" className="text-(--surface)" />
+      <Journey experiences={experiences} education={education} />
+
+      <WaveDivider variant="arc" className="bg-(--surface) text-(--deep)" />
       <div className="bg-(--deep) py-16 text-center text-white">
         <ButtonLink href="#accueil">
           {t("top")}
