@@ -10,7 +10,7 @@ export default function Header() {
   const t = useTranslations();
   const [open, setOpen] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
-  const menuId: string = 123;
+  const menuId = "navigation-links";
   const links = [
     { href: "/#projets", label: t("projects") },
     { href: "/#competences", label: t("navSkills") },
