@@ -11,14 +11,17 @@ Depuis Ubuntu, consulter le guide commun dans `/mnt/c/Codex/Projects/ENVIRONMENT
 ## Docker et CI/CD prévus
 
 - **P07** — Sous Linux avec Node.js 24 LTS, lancer les contrôles depuis `frontend/` en utilisant `frontend/package-lock.json`. Configurer Dependabot pour npm dans `/frontend` et GitHub Actions à la racine. Comparer les clés FR/EN, y compris les objets imbriqués.
+- **P07.10** — Après la recette et la CI, automatiser une prévisualisation HTTPS du frontend sur une adresse protégée par contrôle d’accès. Vérifier DNS et certificat. Isoler les variables par environnement et garder les secrets côté serveur.
 - **P08 et P09** — Introduire Playwright pour les filtres, les liens et les fiches. Isoler les exemples de développement des contenus publiés.
+- **Après P10** — Publier le frontend Next.js autonome en HTTPS après validation des contenus et approbation. Tracer le SHA livré, tester les URL publiques et prévoir le retrait ou le retour arrière. Domaine et hébergeur restent à choisir.
+- **P11 à P17** — Maintenir la vitrine P10 en ligne. Utiliser une préproduction privée avec hôte, configuration, identifiants, base et volumes distincts. Tester les migrations et les parcours avant la bascule.
 - **P11** — Introduire Docker Compose, les migrations et les tests xUnit sur PostgreSQL isolé. Étendre Dependabot aux manifestes NuGet et Docker présents.
 - **P12 à P16** — Étendre les tests aux autorisations, aux médias, aux deux CV indépendants et au retrait des contenus.
 - **P17 et P18** — Rejouer les parcours bilingues, contrôler les liens, les performances et les droits. Après livraison, surveiller la disponibilité et les erreurs sans journaliser de données privées.
 
 GitHub Actions vérifie chaque pull request et chaque push sur `main` sous Linux. Exécuter `npm ci`, lint, contrôle TypeScript et build. Dependabot propose les mises à jour npm, NuGet, Docker et Actions. Les tests utilisent des données fictives sans secrets de production.
 
-Docker Compose réunit interface, API et PostgreSQL sur réseau privé. Séparer les volumes persistants des images. Après validation de `main`, publier les images applicatives dans GitHub Container Registry (GHCR) avec le SHA du commit. Après approbation, sauvegarder les données, appliquer les migrations et déployer par digest sur VPS Linux derrière Caddy en HTTPS. Vérifier la santé et le parcours critique. En cas d’échec, rétablir les images précédentes si le schéma reste compatible, sinon appliquer le plan de restauration testé.
+**P18 — Production complète.** Docker Compose réunit interface, API et PostgreSQL sur réseau privé. Séparer les volumes persistants des images. Après validation de `main`, publier les images applicatives dans GitHub Container Registry (GHCR) avec le SHA du commit. Après approbation, sauvegarder les données, appliquer les migrations et déployer par digest sur VPS Linux derrière Caddy en HTTPS. Vérifier la santé et le parcours critique. En cas d’échec, rétablir les images précédentes si le schéma reste compatible, sinon appliquer le plan de restauration testé.
 
 ## Socle web
 
@@ -44,4 +47,4 @@ Utiliser Next.js avec App Router et next-intl dès le départ pour les pages pub
 3. Ajouter la connexion et l’administration. Tester les deux langues, la proposition explicite de l’autre CV et l’absence des deux documents. Simuler un échec puis remplacer et supprimer un CV. Vérifier le stockage, les anciennes URL et l’intégrité de l’autre langue.
 4. Ajouter le blog, la prévisualisation et une recherche EF Core simple. Tester un article contenant du HTML malveillant.
 
-**À différer** — stockage externe, moteur de recherche dédié et CMS tiers. Pour un premier déploiement, un VPS avec Caddy et des sauvegardes restaurables suffit si le volume le permet.
+**À différer** — stockage externe, moteur de recherche dédié et CMS tiers. Pour la production complète, un VPS avec Caddy et des sauvegardes restaurables suffit si le volume le permet.

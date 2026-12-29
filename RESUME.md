@@ -49,6 +49,13 @@ Une navigation simple, une présentation élégante, des liens réellement utile
 
 Le site public intègre le français et l’anglais, les thèmes et la navigation accessible dès les fondations. L’accueil précède le catalogue, les fiches, la consultation des CV et le contact. Viennent ensuite l’API, l’espace propriétaire, la gestion des contenus et le blog. La mise en ligne suit la validation des contenus, des droits et de la restauration.
 
-La [roadmap](ROADMAP.md) relie chaque bloc aux scénarios REC du PRD. La [stack](STACK.md) prévoit la CI de l’accueil en P07, les parcours Playwright dès P08, Docker Compose et les tests de l’API en P11, puis le déploiement contrôlé en P18. Les objectifs de formation restent internes.
+La [roadmap](ROADMAP.md) relie chaque bloc aux scénarios REC du PRD. La [stack](STACK.md) prévoit la CI de l’accueil en P07, les parcours Playwright dès P08, Docker Compose et les tests de l’API en P11. Les objectifs de formation restent internes.
+
+### Livraison progressive
+
+- **P07.10** — Tester l’accueil en ligne sur une prévisualisation privée après la recette mobile et ordinateur.
+- **Après P10** — Ouvrir au public une première vitrine bilingue avec réalisations réelles autorisées, CV disponibles et contact vérifié.
+- **P11 à P17** — Garder la vitrine en ligne pendant que l’API, l’administration et le blog évoluent en préproduction privée. Valider la version complète en P17.
+- **P18** — Déployer la version complète en HTTPS via Docker et la CI/CD après approbation, avec sauvegardes, restauration testée et retour arrière.
 
 **Critères de réussite :** un recruteur trouve rapidement le profil, une réalisation vérifiable, le CV approprié et un contact ; le propriétaire peut mettre à jour chaque type de contenu sans redéploiement ; le site reste lisible, accessible, bilingue et sécurisé. Le [PRD](PRD.md) détaille les exigences de fonctionnement.

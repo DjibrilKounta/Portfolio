@@ -200,14 +200,16 @@ Pour chaque scénario, consigner dans GitHub Projects le résultat observé et l
 
 ## 14. Livraison et maintenance
 
-1. Cadrer le contenu, les statuts et les droits de publication. Valider la présentation sur le produit.
-2. Préparer les langues, les thèmes, la navigation accessible et l’accueil responsive. Réserver les exemples fictifs au développement.
-3. Construire le catalogue, les fiches, la consultation des CV et le contact. Relier les projets publiés à l’API.
-4. Ajouter l’accès propriétaire, contrôle des ressources privées et gestion des projets/profil.
-5. Administrer les CV, les fichiers et le blog avec prévisualisation, publication et retrait.
-6. Remplacer les exemples avec informations réelles vérifiées et preuves autorisées.
-7. Réaliser la recette, vérification des liens, référencement, sauvegarde/restauration, contrôle de sécurité et publication HTTPS.
-8. Maintenir le site : revue régulière des liens et statuts, mise à jour des CV, articles, dépendances, sauvegardes, incidents et régressions.
+Le propriétaire autorise chaque mise en ligne publique après réussite de la CI. Les exigences fonctionnelles décrivent le produit cible. Chaque livraison expose seulement les fonctions validées à son stade. Avant de publier, vérifier le statut réel des projets, les droits de diffusion, la navigation au clavier et les préférences de langue et de thème.
+
+| Jalon | Accès et conditions de livraison | Vérification |
+|---|---|---|
+| P07.10 après P07.9 | Prévisualisation HTTPS réservée aux personnes autorisées. Les exemples étiquetés restent privés. | Tester sur téléphone et ordinateur en FR/EN. Refuser les accès anonymes, y compris par URL directe. |
+| Après P10 | Première vitrine publique avec profil, catalogue, fiches, CV disponibles et contact. Valider les droits et retirer exemples, brouillons et liens provisoires avant ouverture. | Sans connexion, consulter une réalisation réelle, vérifier les deux langues, les CV et leurs solutions de repli, puis joindre le propriétaire. |
+| P11 à P17 | Préproduction privée isolée. Relier le catalogue à l’API et réserver au propriétaire la gestion du profil, des projets, des CV, des médias et du blog. Conserver la vitrine publique indépendante. Les droits applicatifs restent en vigueur. | Vérifier que les modifications de test ne traversent pas les environnements. En P17, valider contenus, sécurité, accessibilité, référencement, performances et continuité des URL. |
+| P18 | Mise en production complète après approbation et sauvegarde. | Rejouer les parcours critiques, vérifier les accès privés, démontrer le retour arrière et la restauration isolée des données et médias. |
+
+Dès la première publication, surveiller la disponibilité, vérifier les liens, les statuts et les CV, mettre à jour les dépendances et traiter les incidents. Conserver une procédure de retrait ou de retour arrière pour chaque livraison.
 
 Lors du développement assisté par IA, le développeur réalise une petite tâche à la fois, comprend le besoin, lit et explique les modifications, lance les tests et valide avant intégration. La stack et la roadmap précisent les moyens de livraison. La priorité demeure une vitrine crédible, utile et simple à maintenir.
 

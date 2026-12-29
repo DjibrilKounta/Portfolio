@@ -59,7 +59,7 @@ P01 à P03 préparent le projet sans changer les règles métier. Les données f
 
 **Critères d’acceptation** — Le lien conserve un focus visible sur écran étroit et large. Rejouer le parcours avec Tab et Entrée en P07.9.
 
-## Site public avec données fictives
+## De la prévisualisation privée à la première vitrine publique
 
 ### P04 — Appliquer les thèmes clair, sombre et système
 
@@ -112,7 +112,7 @@ P01 à P03 préparent le projet sans changer les règles métier. Les données f
 
 **PRD** — ACC-01 à ACC-05, PRJ-03 · REC-01, REC-03, REC-15, REC-17, REC-18
 
-**Décision métier** — Distinguer statut, contribution et preuve. Réserver les exemples fictifs au développement.
+**Décision métier** — Distinguer statut, contribution et preuve. Limiter les exemples fictifs aux environnements de test privés.
 
 **Technique à expliquer** — Hiérarchie HTML et données typées.
 
@@ -123,6 +123,9 @@ P01 à P03 préparent le projet sans changer les règles métier. Les données f
 - [x] P07.7 — Garder la navigation visible et proposer le menu mobile.
 - [ ] P07.8 — Automatiser la CI du frontend et démontrer un échec suivi d’une correction.
 - [ ] P07.9 — Rejouer la recette de l’accueil sur mobile et ordinateur, dans les deux langues et les trois modes de thème.
+- [ ] P07.10 — Après la recette P07.9 et une CI réussie, déployer l’accueil sur une URL HTTPS privée. Vérifier le domaine, le DNS et les variables d’environnement. Automatiser la publication de la prévisualisation et identifier le commit testé.
+
+**Recette de la prévisualisation** — Le propriétaire vérifie le rendu FR/EN sur téléphone et ordinateur. Sans autorisation, l’accès direct aux pages et aux ressources de test est refusé. Une URL non référencée ne suffit pas.
 
 **Vérification DevOps** — Sur chaque pull request et chaque push sur `main`, exécuter sous Linux avec Node.js 24 dans `frontend/` les étapes `npm ci`, `npm run lint`, `npx --no-install tsc --noEmit --incremental false` et `npm run build`. Tester une erreur TypeScript sur une branche dédiée puis sa correction. Vérifier les clés FR/EN et configurer Dependabot pour npm et GitHub Actions.
 
@@ -176,6 +179,9 @@ P01 à P03 préparent le projet sans changer les règles métier. Les données f
 - [ ] Relier l’aperçu, la consultation et le téléchargement au même document.
 - [ ] Tester le choix manuel, le changement de langue et les cas avec un ou zéro PDF.
 - [ ] Afficher uniquement les contacts vérifiés, sans collecte de messages.
+- [ ] Après P10, publier la première vitrine en HTTPS après validation du propriétaire et réussite de la CI. Utiliser uniquement des projets réels, des médias autorisés et des coordonnées vérifiées. Exclure les exemples, les brouillons et les fonctions indisponibles.
+
+**Recette publique** — Sans connexion, parcourir accueil, catalogue, fiche et contact en FR/EN. Tester chaque CV disponible et le repli prévu en cas d’absence. Vérifier les liens directs et pouvoir rétablir la version précédente ou retirer la première publication.
 
 **Critères d’acceptation** — Sur téléphone, passer de l’accueil à une fiche puis au contact. Tester la bascule FR/EN et le choix manuel. L’aperçu, la consultation et le téléchargement utilisent le même PDF. Si le CV demandé manque, proposer explicitement l’autre langue. Si aucun CV n’est disponible, afficher un message sans lien PDF.
 
@@ -195,6 +201,7 @@ P01 à P03 préparent le projet sans changer les règles métier. Les données f
 - [ ] Démarrer frontend, API et base privée avec Compose.
 - [ ] Relier catalogue, accueil et fiches aux données publiées.
 - [ ] Tester les règles et l’intégration avec xUnit sur PostgreSQL isolé.
+- [ ] Ouvrir une préproduction privée pour P11 à P17 avec le frontend, l’API et PostgreSQL isolés. Séparer données, secrets et volumes de la vitrine publique. Vérifier qu’un projet de test reste invisible sur le site public.
 
 **Vérification DevOps** — Sur base vide, démarrer Next.js, ASP.NET Core et PostgreSQL avec Docker Compose. Appliquer les migrations et vérifier en CI avec xUnit que les brouillons restent privés. Ajouter NuGet et Docker à Dependabot.
 
@@ -213,6 +220,7 @@ P01 à P03 préparent le projet sans changer les règles métier. Les données f
 - [ ] Configurer Identity sans inscription publique, avec récupération d’accès et limitation des tentatives.
 - [ ] Contrôler chaque opération côté serveur, les cookies et la protection antifalsification.
 - [ ] Tester accès anonyme, révocation et déconnexion sans modification des données.
+- [ ] En préproduction privée, vérifier la connexion du propriétaire et le refus des opérations anonymes sans exposer l’administration sur la vitrine P10.
 
 **Critères d’acceptation** — Après déconnexion, rejouer une modification. L'API refuse et les données restent inchangées. Vérifier la récupération d’accès et le refus des opérations privées hors session.
 
@@ -230,6 +238,7 @@ P01 à P03 préparent le projet sans changer les règles métier. Les données f
 - [ ] Éditer profil, compétences, expériences, formations, contacts et paramètres FR/EN.
 - [ ] Valider les champs et contrôler les références des médias avant suppression.
 - [ ] Vérifier l’affichage public, la confidentialité des brouillons et la conservation des données valides.
+- [ ] En préproduction, modifier un profil de test en FR/EN et vérifier que le profil de la vitrine P10 reste inchangé.
 
 **Critères d’acceptation** — Une saisie invalide laisse le profil public intact. Tester une traduction manquante et la suppression d’un média utilisé.
 
@@ -247,6 +256,7 @@ P01 à P03 préparent le projet sans changer les règles métier. Les données f
 - [ ] Valider les droits, traductions et liens avant publication.
 - [ ] Réordonner catalogue et mises à la une, distinguer statut du projet et visibilité.
 - [ ] Retirer ou archiver, conserver un historique éditorial minimal et vérifier les anciennes URL.
+- [ ] En préproduction, publier puis retirer un projet de test et vérifier que son URL reste inaccessible sur la vitrine P10.
 
 **Critères d’acceptation** — Prévisualiser, mettre à la une puis retirer le projet. Vérifier en session privée sans redéploiement. Après retrait, la fiche reste inaccessible par URL directe et depuis le cache public.
 
@@ -264,6 +274,7 @@ P01 à P03 préparent le projet sans changer les règles métier. Les données f
 - [ ] Prévisualiser en privé et nettoyer les fichiers temporaires en cas d’échec.
 - [ ] Remplacer ou supprimer uniquement la langue choisie, retirer les anciens aperçus et URL.
 - [ ] Tester interruption, PDF invalide, cache et conservation de l’autre langue.
+- [ ] En préproduction, tester le remplacement et la suppression avec des PDF de test isolés. Vérifier que les CV publics restent inchangés.
 
 **Critères d’acceptation** — Un téléversement interrompu ou invalide laisse le CV courant disponible. Après remplacement réussi ou suppression, vérifier que les anciens fichiers ont disparu du stockage actif et que leurs URL ne les servent plus, même au propriétaire. Vérifier que le CV de l’autre langue reste intact.
 
@@ -281,6 +292,7 @@ P01 à P03 préparent le projet sans changer les règles métier. Les données f
 - [ ] Appliquer les mêmes contrôles au rendu de prévisualisation et de publication.
 - [ ] Filtrer par date et catégorie, rechercher et partager une adresse stable.
 - [ ] Retirer ou archiver et vérifier la recherche, les médias et l’accès direct.
+- [ ] En préproduction, vérifier le rendu et le retrait d’un article de test sans le rendre accessible sur la vitrine P10.
 
 **Critères d’acceptation** — Comparer aperçu et publication. Un script de test reste inerte et un article retiré disparaît de la recherche. Vérifier également le refus de l’ancienne URL en session privée.
 
@@ -288,7 +300,7 @@ P01 à P03 préparent le projet sans changer les règles métier. Les données f
 
 ### P17 — Préparer les contenus réels
 
-**Objectif** — Préparer une vitrine publiable avec des preuves autorisées.
+**Objectif** — Valider en préproduction les contenus de la version complète avec des preuves autorisées.
 
 **PRD** — ACC-01 à ACC-05, PRJ-03, PRJ-07, CV-05, BLG-05, §§ 8 et 10 · REC-01, REC-03, REC-14 à REC-19
 
@@ -300,12 +312,13 @@ P01 à P03 préparent le projet sans changer les règles métier. Les données f
 - [ ] Contrôler les informations publiques, médias, CV et liens dans les deux langues.
 - [ ] Vérifier métadonnées, partage, sitemap et indexation des seules pages publiques.
 - [ ] Mesurer les performances selon les seuils convenus et vérifier clavier, contrastes et mobile.
+- [ ] Valider en préproduction la version complète destinée à remplacer la vitrine P10. Comparer les URL publiques, les CV et les contacts dans les deux langues. Consigner les écarts et obtenir l’accord du propriétaire avant P18.
 
 **Critères d’acceptation** — Retirer les données fictives, vérifier les droits des médias et ouvrir chaque lien public dans les deux langues. Documenter les preuves de publication et les résultats de la recette avant livraison.
 
 ### P18 — Déployer et répéter la restauration
 
-**Objectif** — Livrer une version approuvée et prouver qu’elle est restaurable.
+**Objectif** — Livrer la version complète approuvée et prouver qu’elle est restaurable.
 
 **PRD** — ADM-05, §§ 12 et 14 · REC-01 à REC-20, y compris REC-08a et REC-08b
 
@@ -318,6 +331,7 @@ P01 à P03 préparent le projet sans changer les règles métier. Les données f
 - [ ] Vérifier la santé du site, les parcours Playwright FR/EN et les accès privés.
 - [ ] Restaurer PostgreSQL et les médias dont les CV en environnement isolé. Tester le retour arrière.
 - [ ] Surveiller disponibilité et erreurs, puis planifier les contrôles de maintenance.
+- [ ] Basculer de la vitrine P10 vers la version complète validée en P17 via la chaîne CI/CD. Vérifier les anciennes URL et le parcours public en HTTPS. En cas d’échec, rétablir la vitrine et contrôler l’intégrité des données.
 
 **Vérification DevOps** — Après validation de la CI, publier les images dans GHCR puis déployer par digest derrière Caddy en HTTPS après approbation. Vérifier le site FR/EN avec Playwright, restaurer PostgreSQL et les CV sur une cible isolée et tester le retour arrière.
 
