@@ -10,6 +10,7 @@ export default function Header() {
   const t = useTranslations();
   const [open, setOpen] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
+  const menuId = "navigation-links";
   const links = [
     { href: "/#projets", label: t("projects") },
     { href: "/#competences", label: t("navSkills") },
@@ -45,7 +46,7 @@ export default function Header() {
           type="button"
           aria-label="Menu"
           aria-expanded={open}
-          aria-controls="navigation-links"
+          aria-controls={menuId}
           onClick={() => setOpen(current => !current)}
           className="grid size-11 place-items-center rounded-lg hover:bg-white/10
                      focus-visible:outline-2 lg:hidden"
@@ -57,7 +58,7 @@ export default function Header() {
         </button>
 
         <div
-          id="navigation-links"
+          id={menuId}
           className={`${open ? "block" : "hidden"} max-h-[calc(100dvh-4rem)] w-full
                       overflow-y-auto lg:flex lg:max-h-none lg:w-auto lg:items-center
                       lg:gap-6 lg:overflow-visible`}
